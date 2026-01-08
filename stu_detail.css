@@ -1,0 +1,241 @@
+/* Base Styling and Attractive Background */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #28a745;
+    --background-dark: #1e3c72;
+    --background-light: #2a5298;
+    --card-color: #ffffff;
+    --text-dark: #333;
+    --text-light: #f4f4f4;
+    --border-radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--background-dark) 0%, var(--background-light) 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1500px; 
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+}
+
+/* Main Content Layout - DESKTOP/LARGE SCREEN DEFAULT */
+.main-content {
+    display: flex;
+    gap: 30px;
+}
+
+.form-panel, .records-panel {
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.form-panel {
+    flex: 1; /* Takes up 1/3 of the space */
+    background-color: var(--card-color);
+    color: var(--text-dark);
+}
+
+.records-panel {
+    flex: 2; /* Takes up 2/3 of the space */
+    background-color: rgba(255, 255, 255, 0.95);
+    color: var(--text-dark);
+}
+
+/* Form Styling */
+.form-panel h2 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-panel input:not([type="radio"]), .form-panel select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-panel input:focus, .form-panel select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.gender-group label {
+    display: inline-block;
+    margin-right: 15px;
+    font-weight: normal;
+}
+
+/* Button Styling */
+#addRecordBtn {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    width: 100%;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#addRecordBtn:hover {
+    background-color: #1e7e34;
+    transform: translateY(-1px);
+}
+
+/* Table Styling */
+.records-panel h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.table-container {
+    max-height: 600px; 
+    overflow-x: auto; /* Added overflow-x for horizontal scrolling on smaller screens */
+    overflow-y: auto; 
+}
+
+#studentTable {
+    width: 100%;
+    min-width: 900px; /* Ensures table has minimum width so content doesn't squeeze */
+    border-collapse: collapse;
+}
+
+#studentTable th, #studentTable td {
+    padding: 12px 10px; 
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 14px; 
+}
+
+#studentTable thead th {
+    background-color: var(--primary-color);
+    color: white;
+    position: sticky; 
+    top: 0;
+    z-index: 10;
+}
+
+#studentTable tbody tr:nth-child(even) {
+    background-color: #f8f8f8;
+}
+
+#studentTable tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+#studentTable button {
+    padding: 5px 8px; 
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-right: 5px;
+    transition: opacity 0.3s;
+}
+
+.edit-btn { background-color: #ffc107; color: #333; }
+.delete-btn { background-color: #dc3545; color: white; }
+
+
+/* ========================================= */
+/* RESPONSIVENESS (MEDIA QUERIES)      */
+/* ========================================= */
+
+/* --- Tablet and Smaller Laptop Screens (Max-width: 992px) --- */
+@media (max-width: 992px) {
+    body {
+        padding: 20px; /* Less padding on the edges */
+    }
+
+    .container {
+        max-width: 100%; /* Use full available width */
+    }
+    
+    /* Change main layout from 1:2 split to a vertical stack */
+    .main-content {
+        flex-direction: column; 
+        gap: 20px;
+    }
+
+    /* Form and Records panels take up full width */
+    .form-panel, .records-panel {
+        flex: 1 1 100%;
+        padding: 20px;
+    }
+    
+    /* Reduce table font size slightly more */
+    #studentTable th, #studentTable td {
+        padding: 10px 8px;
+        font-size: 13px; 
+    }
+}
+
+/* --- Mobile Phone Screens (Max-width: 768px) --- */
+@media (max-width: 768px) {
+    body {
+        padding: 10px; /* Minimal padding */
+    }
+    
+    header h1 {
+        font-size: 1.5rem; /* Smaller header */
+    }
+
+    .form-panel h2, .records-panel h2 {
+        font-size: 1.3rem;
+    }
+
+    /* Ensure form inputs and buttons are easy to touch */
+    .form-panel input:not([type="radio"]), .form-panel select, #addRecordBtn {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    /* Table adjustments for very narrow screens */
+    #studentTable {
+        /* Keep min-width, horizontal scroll handles the rest */
+        min-width: 800px; 
+    }
+    
+    /* Reduce action button text/size to fit */
+    #studentTable button {
+        padding: 5px 6px;
+        font-size: 11px;
+    }
+}
